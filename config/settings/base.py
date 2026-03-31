@@ -82,7 +82,10 @@ WSGI_APPLICATION = "config.wsgi.application"
 # env.db() parses a full database URL into Django's
 # DATABASES dict format automatically
 DATABASES = {
-    "default": env.db("DATABASE_URL")
+    "default": env.db(
+        "DATABASE_URL",
+        default="postgres://postgres:postgres@db:5432/storeback"
+    )
 }
 
 # This is the single most important line in this file.
